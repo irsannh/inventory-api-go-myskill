@@ -1,0 +1,23 @@
+{{ template "header.html" .}}
+
+<h3>{{.payload.Title}}</h3>
+
+<p>Penulis : {{.payload.Author}} | stok tersedia : {{.payload.Stock}}</p>
+
+<p>{{.payload.Description}}</p>
+
+<label for="">
+  <form action="/updateBook/{{.payload.ID}}" method="get">
+    <input type="hidden" name="auth" value="{{.auth}}" />
+    <button type="update" class="btn btn-primary">Update</button>
+  </form>
+</label>
+
+<label for="">
+  <form action="/deleteBook/{{.payload.ID}}" method="post">
+    <input type="hidden" name="auth" value="{{.auth}}" />
+    <button type="delete" class="btn btn-primary">Delete</button>
+  </form>
+</label>
+
+{{ template "footer.html" .}}

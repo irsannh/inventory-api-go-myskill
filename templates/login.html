@@ -1,0 +1,45 @@
+{{ template "header.html" . }}
+
+<section class="section">
+  <form action="/login" method="post">
+    <div
+      class="container"
+      style="border: 1px solid lightgray; border-radius: 3px; padding: 15px"
+    >
+      {{if .content}}
+      <div class="notification is-danger is-light">{{.content}}</div>
+      {{end}}
+      <div class="field">
+        <label for="" class="label">Username</label>
+        <div class="control">
+          <input
+            type="text"
+            class="input"
+            placeholder="Enter Username"
+            name="username"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="" class="label">Password</label>
+        <div class="control">
+          <input
+            type="password"
+            class="input"
+            placeholder="Enter Password"
+            name="password"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <button class="button is-line">Submit</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+{{ template "footer.html" . }}
